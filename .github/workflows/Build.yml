@@ -1,0 +1,19 @@
+name: Compilar
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: free60/libxenon:latest
+    env:
+      DEVKITXENON: /usr/local/xenon
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: |
+          export PATH="$PATH:$DEVKITXENON/bin:$DEVKITXENON/usr/bin"
+          make
+          mv xenon.elf32 xenon.elf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zdoom360-teste1
+          path: xenon.elf
